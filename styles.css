@@ -1,0 +1,140 @@
+:root {
+  font-family: Epilogue;
+  background-color: #fff9ee;
+}
+
+.body {
+  grid-row: 1fr;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: #FF4D00;
+  padding: 1%;
+  margin-bottom: 1%;
+  border-radius: 20px;
+}
+
+.site-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.site-title {
+  margin: 0;
+  font-size: 24px;
+  color: white;
+}
+
+#nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+#map {
+    height: 82vh; 
+    width: 70%;
+    border-radius: 20px;
+}
+
+#intro {
+text-align: left;
+}
+
+#split,
+.page-content {
+  display: flex;
+  gap: 12px;
+}
+
+#content {
+  width: 8%;
+  flex: 1;
+  background: #EF9050;
+  border-radius: 20px;
+  padding: 2%;
+  line-height: 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+a.button {
+    padding: 8px 16px;
+    border-radius: 20px;
+    color: #FF4D00;
+    background-color: white;
+    text-decoration: none;
+}
+
+
+#review-carousel{
+    display: flex;
+    border-radius: 20px;
+    gap: 20px;
+    flex-direction: row;
+    flex: 1 1 0px;
+    overflow: hidden;
+
+}
+
+#column-up, #column-down{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: max-content;
+    flex: 1;
+}
+
+#column-up {
+    animation: moveUp 24s linear infinite;
+    
+}
+
+#column-down {
+    animation: moveDown 28s linear infinite;
+}
+
+@keyframes moveUp  {
+    from {
+        transform: translateY(0) ;
+    }
+    to{
+        transform: translateY(calc(-50% - 10px));
+    }
+}
+
+@keyframes moveDown  {
+    from {
+        transform: translateY(calc(-50% - 10px));
+    }
+    to{
+        transform: translateY(0);
+    }
+}
+
+.review-card{
+    width: 100%;
+    background-color: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+
+}
+
+
+.checked {
+    color: orange;
+}
+
+
+.review-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+}

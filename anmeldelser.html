@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EK 2026 - Anmeldelser</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="anmeldelser.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+<header class="site-header">
+  <img class="site-logo" src="bmo-logo.png" alt="Bolle Med Ost logo">
+  <nav id="nav" aria-label="Main navigation">
+        <a href="index.html" class="button">Kort</a>
+        <a href="anmeldelser.html" class="button">Anmeldelser</a>
+        <a href="kontakt.html" class="button">Kontakt</a>
+  </nav>
+</header>
+
+<div class="page-content">
+  <div id="content">
+    <p class="site-title" style="margin-bottom: 2%;"><b>EK 2026 - Anmeldelser</b></p>
+    <p style="color:white;">Vælg et sted i listen, eller søg efter navnet, for at se BMO scoren og karaktererne for bolle, smør, ost, kaffe og sødt.</p>
+  </div>
+
+<div class="rating-container">
+
+    <!-- Overskrift og dropdown -->
+    <div class="rating-header">
+        <h1 id="bmoScoreOverskrift"></h1>
+
+        <div class="place-selector">
+            <label for="choosePlaceDropdown">Vælg et sted her:</label>
+            <select id="choosePlaceDropdown">
+                <option value="">Vælg...</option>
+            </select>
+        </div>
+
+        
+    </div>
+        <div class="search-box">
+        <input id="hentBmoScoreInput" placeholder="Find et BMO sted">
+        <button id="hentBmoScore">Søg</button>
+    </div>
+
+    <!-- BMO Score -->
+    <div class="main-scores">
+        <div class="main-score-box">
+            <span>BMO Score</span>
+            <h2 id="bmoScoreText"></h2>
+        </div>
+    </div>
+
+    <!-- Individuelle ratings -->
+    <div class="category-scores">
+
+        <div class="category-score-box">
+            <span>Bolle</span>
+            <h2 id="bolleRating"></h2>
+        </div>
+
+        <div class="category-score-box">
+            <span>Smør</span>
+            <h2 id="smørRating"></h2>
+        </div>
+
+        <div class="category-score-box">
+            <span>Ost</span>
+            <h2 id="ostRating"></h2>
+        </div>
+
+        <div class="category-score-box">
+            <span>Kaffe</span>
+            <h2 id="kaffeRating"></h2>
+        </div>
+
+        <div class="category-score-box">
+            <span>Sødt</span>
+            <h2 id="sødtRating"></h2>
+        </div>
+
+    </div>
+</div>
+</div>
+
+<script src="anmeldelser.js"></script>
+</body>
+</html>

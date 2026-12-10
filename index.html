@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EK 2026 - Kort</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <img class="site-logo" src="bmo-logo.png" alt="Bolle Med Ost logo">
+  <nav id="nav" aria-label="Main navigation">
+        <a href="index.html" class="button">Kort</a>
+        <a href="anmeldelser.html" class="button">Anmeldelser</a>
+        <a href="kontakt.html" class="button">Kontakt</a>
+
+  </nav>
+</header>
+
+<div class="page-content"> 
+  <div id="content">
+        <p class="site-title" style="margin-bottom: 2%;"><b>EK 2026 - Bolle med ost</b></p>
+    <p style="color:white;">Boller med ost er lige så forskellige som dem, der spiser dem. Nogle foretrækker en surdejsbolle med pisket smør og knasende vesterhavsost, andre en lun grovbolle med et tyndt lag hjemmelavet saltet smør og mild morgenost.</p>
+  
+    <div id="review-carousel">
+    <div id="column-up">
+    </div>
+    <div id="column-down">
+    </div>
+  </div>
+
+  </div>
+
+  <div id="map"> 
+  </div>
+</div>
+
+
+<script>
+  // Tilføjelse af kort, centreret på KBHs koordinater; Zoom 14x, max på 19
+  const map = L.map('map').setView([55.6761, 12.5683], 14);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', 
+  { maxZoom: 19,} ).addTo(map);
+
+
+ // Tilføjelse af steder og popup via leaflet
+fetch("places.json")
+  .then(response => response.json())
+  .then(places => {
+    places.forEach(place => {
+
+      // ost som markør
+const ost = L.icon({
+  iconUrl: "bmo-logo.png",
+  iconSize: [48, 48],
+  iconAnchor: [18, 48],
+  popupAnchor: [0, -44]
+});
+
+      L.marker([place.lat, place.lon], { icon: ost }).addTo(map)
+
+      // Popup tilføjet til sted; formatering i popup tillader normal html
+        .bindPopup(`<b>${place.name}</b><br>${place.city}<br>BMO score: ${place.score}/6<br>
+        <iframe src="${place.reviewUrl}embed" width="240" height="300" frameborder="0"></iframe>`);
+    });
+  });
+</script>
+  <script src="Review-Card-Carousel.js"></script>
+</body>
+</html>
