@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bolle med ost - Anmeldelser</title>
+  <link rel="icon" href="Billeder/bmo-logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<header>
+  <img class="logo" src="Billeder/bmo-logo.png" alt="Bolle Med Ost logo">
+  <nav aria-label="Main navigation">
+    <a href="index.html" class="knap">Kort</a>
+    <a href="anmeldelser.html" class="knap aktiv">Anmeldelser</a>
+    <a href="kontakt.html" class="knap">Kontakt</a>
+  </nav>
+  <a href="https://www.instagram.com/bolle.med.ost/" class="knap insta" target="_blank">@bolle.med.ost</a>
+</header>
+
+<div class="side">
+  <div id="info">
+    <p class="titel"><b>Hvor god er bollen?</b></p>
+    <p>Vælg et sted i listen, eller søg efter navnet, for at se BMO scoren og karaktererne for bolle, smør, ost, kaffe og sødt.</p>
+    <ul id="top10"></ul>
+  </div>
+
+  <div class="panel">
+    <!-- Overskrift og dropdown -->
+    <div class="top">
+        <div>
+            <h1 id="overskrift">Anmeldelser</h1>
+            <p id="undertitel"></p>
+        </div>
+
+        <div class="dropdown">
+            <label for="stedValg">Vælg et sted her:</label>
+            <select id="stedValg">
+                <option value="">Vælg...</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="boks">
+        <input id="søg" placeholder="Find et BMO sted">
+        <button id="søgKnap">Søg</button>
+        <button id="overrask">Overrask mig</button>
+    </div>
+
+    <!-- BMO Score -->
+    <div class="scores">
+        <img id="billede" alt="" hidden>
+        <div class="score">
+            <span>BMO Score</span>
+            <h2 id="bmoScore">-</h2>
+        </div>
+        <div class="score">
+            <span>Brugerscore</span>
+            <h2 id="brugerScore">-</h2>
+            <small id="antal"></small>
+        </div>
+    </div>
+
+    <!-- Individuelle ratings -->
+    <div class="kategorier">
+
+        <div class="kategori">
+            <span>Bolle</span>
+            <h2 id="bolle">-</h2>
+        </div>
+
+        <div class="kategori">
+            <span>Smør</span>
+            <h2 id="smør">-</h2>
+        </div>
+
+        <div class="kategori">
+            <span>Ost</span>
+            <h2 id="ost">-</h2>
+        </div>
+
+        <div class="kategori ekstra">
+            <span>Kaffe</span>
+            <h2 id="kaffe">-</h2>
+        </div>
+
+        <div class="kategori ekstra">
+            <span>Sødt</span>
+            <h2 id="sødt">-</h2>
+        </div>
+
+    </div>
+
+    <!-- Brugeranmeldelser -->
+    <form id="formular" class="boks" hidden>
+        <b>Giv din egen score</b>
+        <div id="karakterer"></div>
+        <input id="navn" placeholder="Dit navn">
+        <input id="kommentar" placeholder="Skriv en kommentar">
+        <button>Send</button>
+        <ul id="kommentarer"></ul>
+    </form>
+
+    <a id="instagram" class="knap" target="_blank" hidden>Se anmeldelsen på Instagram</a>
+</div>
+</div>
+
+<script src="anmeldelser.js"></script>
+</body>
+</html>
